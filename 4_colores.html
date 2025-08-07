@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div id="azul" style="width:200px; height:200px; background-color:blue; display:inline-block;"></div>
+    <div id="rojo" style="width:200px; height:200px; background-color:red; display:inline-block;"></div>
+    <div id="verde" style="width:200px; height:200px; background-color:green; display:inline-block;"></div>
+    <div id="amarillo" style="width:200px; height:200px; background-color:yellow; display:inline-block;"></div>
+
+    <br><br>
+
+    <div id="key" style="width:200px; height:200px; background-color:white; border:1px solid black;"></div>
+
+    <script>
+        const ids = ['azul', 'rojo', 'verde', 'amarillo'];
+        ids.forEach(id => {
+        const div = document.getElementById(id);
+        div.addEventListener("click", function() {
+            div.style.backgroundColor = "black";
+        });
+        });
+
+        let color = "";
+
+        document.addEventListener("keydown", function(event) {
+        const keyDiv = document.getElementById("key");
+
+        if (event.key === 'a') {
+            color = "pink";
+            keyDiv.style.backgroundColor = color;
+        } else if (event.key === 's') {
+            color = "orange";
+            keyDiv.style.backgroundColor = color;
+        } else if (event.key === 'd') {
+            color = "skyblue";
+            keyDiv.style.backgroundColor = color;
+
+        } else if (event.key === 'q') {
+            crearDiv("purple");
+        } else if (event.key === 'w') {
+            crearDiv("gray");
+        } else if (event.key === 'e') {
+            crearDiv("brown");
+        }
+        });
+
+        function crearDiv(color) {
+        const nuevoDiv = document.createElement("div");
+        nuevoDiv.style.width = "200px";
+        nuevoDiv.style.height = "200px";
+        nuevoDiv.style.backgroundColor = color;
+        nuevoDiv.style.display = "inline-block";
+        nuevoDiv.style.marginTop = "10px";
+        document.body.appendChild(nuevoDiv);
+        }
+    </script>
+
+</body>
+</html>
